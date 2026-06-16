@@ -1,0 +1,126 @@
+# nematode-ledgr .gitignore
+# started this at 11pm, it's now 2am, vida es dolor
+
+# ========================
+# build artifacts
+# ========================
+dist/
+build/
+out/
+*.egg-info/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# node nonsense
+node_modules/
+.npm
+.yarn/
+yarn-error.log
+package-lock.json
+# ^ TODO: unignore this eventually, Priya says we should commit it. maybe she's right
+
+# ========================
+# secrets — Fatima if you push keys again I will cry
+# ========================
+.env
+.env.local
+.env.*.local
+.env.production
+secrets.yml
+secrets.yaml
+config/credentials.yml.enc
+# NOT the credentials template tho
+!config/credentials.yml.example
+
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+
+# ========================
+# generated PDF audit files — the whole POINT of this app lol
+# but we don't want 400MB of PDFs in git history (см. инцидент от февраля)
+# ========================
+reports/generated/
+exports/
+audit_output/
+*.audit.pdf
+*.cert_report.pdf
+*_compliance_export.pdf
+tmp_reports/
+
+# but keep the templates!!
+!reports/templates/
+!reports/templates/*.jinja2
+
+# ========================
+# databases / local state
+# ========================
+*.sqlite
+*.sqlite3
+*.db
+data/local/
+nematode_cache/
+soil_samples_local/
+# 절대로 운영 데이터 커밋하지 마 — this is NOT a drill, happened in March
+
+# ========================
+# IDEs and editors
+# (사용하는 에디터가 다 다르니까 다 넣었어)
+# ========================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+.project
+.classpath
+*.sublime-workspace
+
+# ========================
+# test artifacts
+# ========================
+.pytest_cache/
+htmlcov/
+.coverage
+coverage.xml
+*.cover
+.hypothesis/
+test_output/
+fixtures/real_farm_data/
+# ^ real data from Bjorn's farm, definitely can't commit that
+
+# ========================
+# logs
+# ========================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# ========================
+# docker / infra
+# ========================
+.terraform/
+*.tfstate
+*.tfstate.backup
+.vagrant/
+docker-compose.override.yml
+
+# ========================
+# misc garbage that keeps appearing somehow
+# ========================
+*.bak
+*.orig
+*.tmp
+scratch/
+todo_personal.txt
+NOTES_DO_NOT_COMMIT.md
+Rekha_feedback_draft.docx

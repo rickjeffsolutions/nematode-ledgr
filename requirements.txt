@@ -1,0 +1,71 @@
+# NematodeLedgr — requirements
+# last touched: 2026-06-15 around 2am, don't ask
+# Soren keeps asking why we need torch. we need torch. stop asking Soren.
+
+Flask==3.0.2
+Flask-SQLAlchemy==3.1.1
+Flask-Login==0.6.3
+Flask-WTF==1.2.1
+Flask-Migrate==4.0.5
+Flask-CORS==4.0.0
+
+# database stuff
+SQLAlchemy==2.0.29
+psycopg2-binary==2.9.9
+alembic==1.13.1
+
+# actual science layer — do NOT remove these even if pylint complains
+torch==2.2.2
+tensorflow==2.16.1
+pandas==2.2.1
+numpy==1.26.4
+
+# TODO: Fatima wanted scikit too but I can't remember why, adding it anyway
+scikit-learn==1.4.2
+
+# certifier export pipeline
+reportlab==4.1.0
+openpyxl==3.1.2
+Pillow==10.3.0
+weasyprint==61.2
+
+# geo/soil layer
+# JIRA-3341: shapefile import has been broken since March, Dmitri said he'd look at it
+Fiona==1.9.5
+Shapely==2.0.4
+pyproj==3.6.1
+geopandas==0.14.4
+
+# api / http
+requests==2.31.0
+httpx==0.27.0
+pydantic==2.7.0
+python-dotenv==1.0.1
+
+# auth & crypto — CR-2291 says we need argon2 specifically, don't swap this out
+argon2-cffi==23.1.0
+PyJWT==2.8.0
+cryptography==42.0.5
+
+# celery + redis for async cert submissions
+celery==5.3.6
+redis==5.0.4
+kombu==5.3.4
+
+# misc utils
+python-dateutil==2.9.0
+pytz==2024.1
+click==8.1.7
+rich==13.7.1
+# не трогай это — тестировал три часа
+python-slugify==8.0.4
+
+# dev/test only — priya said to keep these in main reqs for "simplicity" ok fine
+pytest==8.1.2
+pytest-flask==1.3.0
+coverage==7.4.4
+black==24.4.2
+ruff==0.4.2
+
+# version note: we were on 2.1.x for numpy until #441 blew up staging
+# this is fine now. probably.
